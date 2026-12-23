@@ -2,1367 +2,164 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Department Automator — Book Companion</title>
-<meta name="description" content="Interactive companion to The Department Automator: busywork audit, P.I.L.O.T. checklist, recipe library, ROI calculator, agent policy builder, trust ladder and 90-day roadmap. All data stays in your browser.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white'>&#9881;</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An interactive visual map of When India Says Ram by Mohan Krishnamurthy.">
+<title>When India Says “Ram” — A Visual Map of the Book</title>
 <style>
 :root{
-  --ink:#101828; --muted:#5b6474; --bg:#f5f6fa; --card:#ffffff; --line:#e4e7f0;
-  --brand:#4f46e5; --brand-2:#4338ca; --accent:#0d9488; --amber:#b45309;
-  --danger:#dc2626; --ok:#16a34a; --radius:14px;
-  --shadow:0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06);
+ --bg:#fbf5e8;--bg2:#ede0c4;--panel:#fffaf1;--panel2:#f7edda;
+ --ink:#3d1f05;--muted:#755f49;--line:#d9c7a8;--gold:#c8860a;
+ --orange:#bd6734;--green:#62734b;--blue:#587487;--plum:#82617d;
+ --shadow:0 12px 30px rgba(61,31,5,.09);
+}
+[data-theme="dark"]{
+ --bg:#17130f;--bg2:#241b13;--panel:#292117;--panel2:#211a13;
+ --ink:#f6e9d1;--muted:#c1ad91;--line:#4a3927;--gold:#e5ad43;
+ --orange:#dc9163;--green:#9aa87a;--blue:#8eafc1;--plum:#b99ab5;
+ --shadow:0 14px 34px rgba(0,0,0,.28);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-h2{font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 6px;letter-spacing:-.3px}
-h3{font-size:1.02rem;margin:0 0 6px}
-p{margin:0 0 10px}
-.sub{color:var(--muted);max-width:680px;font-size:.95rem}
-/* ---------- top bar ---------- */
-header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;gap:14px;padding:10px 20px;max-width:1060px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;white-space:nowrap}
-.brand .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#4f46e5,#0d9488);color:#fff;display:grid;place-items:center;font-size:19px;flex:none}
-.brand small{display:block;font-weight:700;color:var(--muted);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase}
-nav.tabs{margin-left:auto;display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:70vw}
-nav.tabs::-webkit-scrollbar{display:none}
-.tab{border:1px solid transparent;background:transparent;padding:8px 13px;border-radius:999px;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer;white-space:nowrap;font-family:inherit}
-.tab:hover{background:#eef0f7;color:var(--ink)}
-.tab.active{background:var(--brand);color:#fff}
-/* ---------- pages ---------- */
-main{padding:26px 0 64px}
-.page{display:none}
-.page.active{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.section-head{margin:30px 0 16px}
-.chchip{display:inline-block;background:#eef2ff;color:#4338ca;font-weight:700;font-size:11.5px;padding:3px 10px;border-radius:999px;margin:0 6px 8px 0;letter-spacing:.3px}
-/* ---------- hero ---------- */
-.hero{background:linear-gradient(135deg,#312e81 0%,#4f46e5 55%,#0d9488 135%);color:#fff;border-radius:20px;padding:clamp(28px,5vw,54px);box-shadow:var(--shadow)}
-.hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.3px}
-.hero h1{font-size:clamp(1.75rem,4.6vw,2.85rem);margin:16px 0 10px;line-height:1.12;letter-spacing:-.6px}
-.hero p.lead{font-size:clamp(1rem,2vw,1.14rem);color:#e3e6ff;max-width:660px;margin:0 0 22px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;font-family:inherit;text-decoration:none}
-.btn:hover{border-color:#c6cbdc;transform:translateY(-1px)}
-.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
-.btn-primary:hover{background:var(--brand-2);border-color:var(--brand-2)}
-.btn-ghost-w{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff}
-.btn-ghost-w:hover{background:rgba(255,255,255,.22);border-color:#fff}
-.btn-danger{color:var(--danger);border-color:#fecaca;background:#fef2f2}
-.btn-danger:hover{border-color:var(--danger)}
-.btn-sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c7d2fe;outline-offset:1px}
-/* ---------- cards & grids ---------- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.card + .card{margin-top:14px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.tool{display:flex;flex-direction:column;gap:6px}
-.tool .ico{font-size:25px;line-height:1}
-.tool h3{margin:2px 0 0}
-.tool p{color:var(--muted);font-size:.9rem;flex:1}
-.tool .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
-.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:14px}
-.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
-.step .n{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:10px}
-.step h3{font-size:.98rem}
-.step p{color:var(--muted);font-size:.88rem;margin:0 0 10px}
-.privacy{display:flex;gap:10px;align-items:flex-start;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:var(--radius);padding:16px 18px;margin-top:14px}
-.privacy .ico{font-size:20px;line-height:1.2}
-.privacy p{margin:0;color:#14532d;font-size:.9rem}
-/* ---------- forms ---------- */
-.frow{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
-label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-input,select,textarea{font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);width:100%}
-textarea{resize:vertical}
-.hint{font-size:12.5px;color:var(--muted);margin:4px 0 0}
-/* ---------- tables ---------- */
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow)}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
-th{background:#f8f9fc;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:10px 12px;border-bottom:1px solid #eef0f6;vertical-align:middle}
-tr:last-child td{border-bottom:none}
-.score-badge{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:12px;font-weight:800;font-size:15px;color:#fff}
-.v-start{background:var(--ok)} .v-strong{background:var(--brand)} .v-later{background:var(--amber)} .v-manual{background:#64748b}
-.verdict{font-size:11.5px;font-weight:700;margin-top:2px;white-space:nowrap}
-.mini{font-size:11.5px;color:var(--muted);white-space:nowrap}
-.empty{padding:26px;text-align:center;color:var(--muted);font-size:14px}
-/* ---------- progress ---------- */
-.bar{height:9px;border-radius:999px;background:#e9ebf3;overflow:hidden;flex:1}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:999px;transition:width .3s}
-.phase{margin-bottom:20px}
-.phase-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.phase-head h3{margin:0;flex:none}
-.phase-head .pct{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
-.ck{display:flex;gap:11px;align-items:flex-start;padding:9px 2px;border-bottom:1px dashed #eef0f6;font-size:14px}
-.ck:last-child{border-bottom:none}
-.ck input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand);margin-top:2px;flex:none}
-.ck.done span{color:#9aa1b2;text-decoration:line-through}
-.overall{display:flex;align-items:center;gap:12px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:14px 16px;margin-bottom:18px}
-.overall .big{font-weight:800;font-size:19px;color:var(--brand-2);white-space:nowrap}
-/* ---------- recipes ---------- */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.chipbtn{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13px;cursor:pointer;color:var(--muted);font-family:inherit}
-.chipbtn:hover{border-color:#c6cbdc;color:var(--ink)}
-.chipbtn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.searchrow{margin:0 0 4px}
-.recipe{display:flex;flex-direction:column;gap:10px}
-.recipe .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tag{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#f1f3f9;color:var(--muted)}
-.tag.cat{background:#eef2ff;color:#4338ca}
-.tag.easy{background:#dcfce7;color:#166534}
-.tag.med{background:#fef3c7;color:#92400e}
-.tag.hours{background:#ccfbf1;color:#0f766e}
-.skel{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-x:auto;margin:0}
-.skel-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:4px 0 6px}
-.recipe .grid2{display:grid;gap:8px;font-size:13.5px}
-.recipe .grid2 b{color:var(--ink)}
-.recipe .grid2 span{color:var(--muted)}
-/* ---------- ROI ---------- */
-.roi-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:16px 0}
-.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.stat .l{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
-.stat .v{font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:800;margin-top:3px}
-.stat.hl{background:#ecfdf5;border-color:#a7f3d0}
-.stat.hl .v{color:#065f46}
-.stat.warn{background:#fff7ed;border-color:#fed7aa}
-.roi-bars .row{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;font-size:12.5px;font-weight:700;color:var(--muted);margin:8px 0}
-/* ---------- trust ladder ---------- */
-.rungs{display:grid;gap:10px}
-.rung{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:15px 17px;background:#fff;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s}
-.rung:hover{border-color:#c6cbdc}
-.rung .lvl{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:15px}
-.rung h4{margin:0 0 3px;font-size:15px}
-.rung .peek{color:var(--muted);font-size:13px}
-.rung .body{display:none;margin-top:8px;color:var(--muted);font-size:13.5px;border-top:1px dashed var(--line);padding-top:8px}
-.rung.open{border-color:var(--brand)}
-.rung.open .body{display:block}
-.rung .body ul{margin:6px 0 0;padding-left:18px}
-/* ---------- roadmap ---------- */
-.rm-phase h3{display:flex;align-items:center;gap:8px}
-.rm-phase .tag{margin-left:auto}
-.rm-items{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.rm-item{display:flex;gap:10px;align-items:flex-start}
-.rm-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand);margin-top:9px;flex:none}
-.rm-item textarea{min-height:40px;font-size:13.5px}
-/* ---------- details ---------- */
-details.acc{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
-details.acc summary{cursor:pointer;padding:14px 17px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px}
-details.acc summary::-webkit-details-marker{display:none}
-details.acc summary .arr{color:var(--muted);transition:transform .2s}
-details.acc[open] summary .arr{transform:rotate(90deg)}
-details.acc .body{padding:0 17px 15px;color:var(--muted);font-size:14px}
-details.acc .body ul{margin:8px 0 0;padding-left:18px}
-/* ---------- policy output ---------- */
-#policyOut{min-height:300px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;line-height:1.6;background:#f8f9fc}
-.checkline{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px}
-.checkline input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand);margin-top:1px;flex:none}
-.checkline.locked{color:#334155}
-.checkline.locked .lock{font-size:11px;color:var(--amber);font-weight:800;margin-left:6px}
-/* ---------- toast ---------- */
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111829;color:#fff;padding:10px 19px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-/* ---------- footer ---------- */
-footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;margin-top:30px}
-.foot-in{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1060px;margin:0 auto;padding:0 20px;font-size:13px;color:var(--muted)}
-.foot-in .links{display:flex;gap:8px;flex-wrap:wrap}
-@media (max-width:640px){
-  .top-in{padding:10px 14px}
-  .hero{border-radius:16px}
-  nav.tabs{max-width:100%;width:100%;order:2}
-  .top-in{flex-wrap:wrap}
-}
-@media print{
-  header.top,footer,.filters,.searchrow,.no-print{display:none!important}
-  body{background:#fff}
-  .page{display:block!important}
-}
+body{margin:0;padding:34px 20px 70px;font:16px/1.6 Georgia,serif;color:var(--ink);
+ background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 58%);transition:.25s}
+button{font:inherit}
+.wrap{max-width:1180px;margin:auto}
+.theme{position:fixed;right:18px;top:16px;z-index:5;border:1px solid var(--line);
+ background:var(--panel);color:var(--ink);border-radius:30px;padding:9px 15px;cursor:pointer;
+ box-shadow:var(--shadow);font:600 13px system-ui}
+header{text-align:center;max-width:850px;margin:42px auto 38px}
+.kicker{font:700 12px/1.4 system-ui;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:12px 0;color:var(--ink);font-weight:700}
+.subtitle{font-size:clamp(17px,2.5vw,22px);color:var(--muted);font-style:italic}
+.author{font:600 14px system-ui;letter-spacing:.7px;margin-top:15px;color:var(--muted)}
+.intro{max-width:760px;margin:22px auto 0;color:var(--muted);font-size:17px}
+section{margin:54px auto}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.section-head h2{font-size:25px;margin:0;white-space:nowrap}
+.section-head:after{content:"";height:1px;background:linear-gradient(90deg,var(--gold),transparent);flex:1}
+.root{max-width:560px;margin:0 auto;text-align:center;padding:22px 26px;border-radius:18px;
+ background:linear-gradient(135deg,#3d1f05,#81501c);color:#fff4df;box-shadow:var(--shadow)}
+.root .ram{font-size:36px;font-weight:bold;letter-spacing:3px}
+.root p{margin:4px 0 0;color:#f0d8ad;font:14px system-ui}
+.stem{height:34px;width:2px;margin:auto;background:var(--gold)}
+.arc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+.arc{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 12px;text-align:center;box-shadow:var(--shadow)}
+.arc b{display:block;font:700 14px system-ui;color:var(--accent)}
+.arc span{display:block;color:var(--muted);font:12px/1.45 system-ui;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:20px 0 0}
+.legend span{font:12px system-ui;color:var(--muted);display:flex;align-items:center;gap:7px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--panel),var(--panel2));
+ border:1px solid var(--line);border-radius:16px;padding:20px 19px 18px;box-shadow:var(--shadow);
+ transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+.num{font:700 11px system-ui;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:22px;line-height:1.2;margin:8px 0 5px;color:var(--accent)}
+.card .tagline{font-size:14px;font-style:italic;color:var(--muted);margin:0 0 12px}
+.card p{font-size:14px;line-height:1.55;margin:0}
+.theme-label{display:inline-block;margin-top:14px;padding:4px 9px;border-radius:20px;
+ background:var(--bg2);color:var(--muted);font:11px system-ui}
+.c1{--accent:#b77721}.c2{--accent:#bd6734}.c3{--accent:#b45a45}.c4{--accent:#9b6849}
+.c5{--accent:#a34f37}.c6{--accent:#627d8c}.c7{--accent:#66805b}.c8{--accent:#82617d}
+.c9{--accent:#b77721}.c10{--accent:#587487}.c11{--accent:#62734b}.c12{--accent:#776b60}
+.journey{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;justify-content:center}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+ text-align:center;min-width:130px;flex:1;box-shadow:var(--shadow)}
+.step b{display:block;font:700 13px system-ui;color:var(--gold)}
+.step small{display:block;color:var(--muted);font:12px system-ui;margin-top:4px}
+.arrow{align-self:center;color:var(--gold);font:22px system-ui}
+.epilogue{max-width:800px;margin:auto;text-align:center;border:1px solid var(--line);
+ background:linear-gradient(135deg,var(--panel),var(--panel2));border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.epilogue .word{font-size:52px;letter-spacing:4px;color:var(--gold);margin:5px}
+.epilogue h3{font-size:24px;margin:4px 0 10px}
+.epilogue p{color:var(--muted);margin:0 auto;max-width:620px}
+.footer{text-align:center;color:var(--muted);font:12px system-ui;margin-top:60px}
+@media(max-width:850px){.chapters{grid-template-columns:repeat(2,1fr)}.arc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){body{padding:26px 13px 50px}.chapters{grid-template-columns:1fr}.section-head h2{font-size:21px;white-space:normal}.arrow{display:none}.step{min-width:42%}.theme{top:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="top-in">
-    <div class="brand">
-      <div class="logo">&#9881;</div>
-      <div>The Department Automator<small>Book Companion</small></div>
-    </div>
-    <nav class="tabs" aria-label="Companion tools">
-      <button class="tab" data-go="home">Home</button>
-      <button class="tab" data-go="audit">Busywork Audit</button>
-      <button class="tab" data-go="pilot">P.I.L.O.T. Plan</button>
-      <button class="tab" data-go="recipes">Recipes</button>
-      <button class="tab" data-go="roi">ROI</button>
-      <button class="tab" data-go="policy">Policy</button>
-      <button class="tab" data-go="trust">Trust Ladder</button>
-      <button class="tab" data-go="roadmap">90-Day Plan</button>
-    </nav>
-  </div>
+<button class="theme" id="themeToggle" aria-label="Toggle colour theme">☾ / ☀ Theme</button>
+<div class="wrap">
+<header>
+ <div class="kicker">A visual guide to the book</div>
+ <h1>When India Says “Ram”</h1>
+ <div class="subtitle">The Hidden Philosophy of Everyday Expressions</div>
+ <div class="author">MOHAN KRISHNAMURTHY</div>
+ <p class="intro">One familiar name travels through twelve everyday expressions — greeting, grief, instinct, conscience, morality, uncertainty, faith, justice, precision, governance, resilience and mortality. This map traces that journey.</p>
 </header>
 
-<main>
-<!-- ================= HOME ================= -->
-<section class="page" id="home">
-  <div class="hero">
-    <span class="badge">&#128218; Companion workbook &mdash; interactive edition</span>
-    <h1>Your workbook, now interactive.</h1>
-    <p class="lead">The calculators, scorecards, checklists and recipe library from <em>The Department Automator</em> &mdash; ready to use, no photocopying required. Your data stays in this browser and is saved automatically.</p>
-    <div class="cta">
-      <button class="btn btn-primary" data-go="audit">&#9889; Start the Busywork Audit</button>
-      <button class="btn btn-ghost-w" data-go="recipes">Browse the Recipe Library</button>
-    </div>
-  </div>
-
-  <div class="section-head">
-    <h2>Your toolkit</h2>
-    <p class="sub">Eight tools, each mapped to the chapter where it appears. Work through them in order, or jump straight to what you need today.</p>
-  </div>
-  <div class="grid">
-    <div class="card tool">
-      <div class="ico">&#129534;</div>
-      <h3>Busywork Audit &amp; Scorecard</h3>
-      <p>List your department's recurring work and get a ranked hit list: score, hours, annual cost, and a verdict on what an agent should take first.</p>
-      <div class="meta"><span class="chchip">Ch. 1 &amp; 3</span><button class="btn btn-sm btn-primary" data-go="audit">Open</button></div>
-    </div>
-    <div class="card tool">
-      <div class="ico">&#128203;</div>
-      <h3>P.I.L.O.T. Checklist</h3>
-      <p>The 22-step build checklist from Chapter 6, with progress tracking &mdash; use it for every agent you deploy.</p>
-      <div class="meta"><span class="chchip">Ch. 6</span><button class="btn btn-sm btn-primary" data-go="pilot">Open</button></div>
-    </div>
-    <div class="card tool">
-      <div class="ico">&#129520;</div>
-      <h3>Recipe Library</h3>
-      <p>Ten copy-adapt-deploy workflows with full instruction skeletons, guardrails and hours-saved estimates. Filter by department, copy in one click.</p>
-      <div class="meta"><span class="chchip">Ch. 7</span><button class="btn btn-sm btn-primary" data-go="recipes">Open</button></div>
-    </div>
-    <div class="card tool">
-      <div class="ico">&#128200;</div>
-      <h3>ROI Calculator</h3>
-      <p>Hours saved, loaded cost, tool and maintenance costs &rarr; monthly and annual net value, payback period, and a boss-ready summary you can copy.</p>
-      <div class="meta"><span class="chchip">Ch. 11</span><button class="btn btn-sm btn-primary" data-go="roi">Open</button></div>
-    </div>
-    <div class="card tool">
-      <div class="ico">&#128737;</div>
-      <h3>Agent Policy Builder</h3>
-      <p>Fill in the blanks and generate your one-page Agent Use Policy &mdash; approved tools, the never-feed list, checkpoints and vendor rules.</p>
-      <div class="meta"><span class="chchip">Ch. 8</span><button class="btn btn-sm btn-primary" data-go="policy">Open</button></div>
-    </div>
-    <div class="card tool">
-      <div class="ico">&#129509;</div>
-      <h3>Trust Ladder &amp; Failure Modes</h3>
-      <p>The four autonomy levels and what an agent must prove at each one &mdash; plus the five failure modes and their fixes from Chapter 9.</p>
-      <div class="meta"><span class="chchip">Ch. 9</span><button class="btn btn-sm btn-primary" data-go="trust">Open</button></div>
-    </div>
-    <div class="card tool">
-      <div class="ico">&#128506;</div>
-      <h3>90-Day Roadmap</h3>
-      <p>Your 30-60-90 plan, pre-filled with the book's milestones. Edit the items, tick them off, and export a summary when you present results.</p>
-      <div class="meta"><span class="chchip">Ch. 11 &amp; 12</span><button class="btn btn-sm btn-primary" data-go="roadmap">Open</button></div>
-    </div>
-  </div>
-
-  <div class="section-head">
-    <h2>Start here</h2>
-    <p class="sub">If this is your first visit, this is the loop the book teaches &mdash; and the loop this app supports.</p>
-  </div>
-  <div class="steps">
-    <div class="step">
-      <div class="n">1</div>
-      <h3>Audit your department</h3>
-      <p>List the recurring work, score it, and let the scorecard tell you where the first agent should go.</p>
-      <button class="btn btn-sm" data-go="audit">Open the audit &rarr;</button>
-    </div>
-    <div class="step">
-      <div class="n">2</div>
-      <h3>Build with P.I.L.O.T.</h3>
-      <p>Pick, Inventory, Lay out, Orchestrate, Test &mdash; the checklist keeps your first build honest and safe.</p>
-      <button class="btn btn-sm" data-go="pilot">Open the checklist &rarr;</button>
-    </div>
-    <div class="step">
-      <div class="n">3</div>
-      <h3>Prove it with ROI</h3>
-      <p>Run the numbers, copy the summary, and book the meeting that turns one pilot into a mandate.</p>
-      <button class="btn btn-sm" data-go="roi">Open the calculator &rarr;</button>
-    </div>
-  </div>
-
-  <div class="privacy">
-    <div class="ico">&#128274;</div>
-    <p><b>Privacy by default.</b> This companion works entirely offline and saves your inputs in your own browser's local storage. Nothing you type is uploaded anywhere. Use <i>Export my data</i> (bottom of any page) to back up or move your work, and <i>Reset</i> to wipe it from this device.</p>
-  </div>
-</section>
-<!-- ================= BUSYWORK AUDIT ================= -->
-<section class="page" id="audit">
-  <div class="section-head">
-    <span class="chchip">Ch. 1 &mdash; The Hidden Automation Team &middot; Ch. 3 &mdash; The Busywork Audit</span>
-    <h2>Busywork Audit &amp; Scorecard</h2>
-    <p class="sub">List your department's recurring tasks and rate each one. The scorecard ranks them by automation priority &mdash; frequent, rule-based, low-risk work floats to the top. <b>Frequent + boring + rule-based + low-risk</b> is your first target.</p>
-  </div>
-
-  <div class="card">
-    <h3 id="auditFormTitle">Add a recurring task</h3>
-    <form id="auditForm">
-      <div class="frow">
-        <label class="f">Task name<input type="text" id="tName" placeholder="e.g. Chasing unpaid invoices" required maxlength="80"></label>
-        <label class="f">Who does it <span style="font-weight:400;text-transform:none">(optional)</span><input type="text" id="tWho" placeholder="e.g. Finance / Ana" maxlength="40"></label>
-        <label class="f">Times per week<input type="number" id="tFreq" min="0.1" step="0.5" value="5" required></label>
-        <label class="f">Minutes each time<input type="number" id="tMin" min="1" step="1" value="15" required></label>
-      </div>
-      <div class="frow">
-        <label class="f">Rule clarity (5 = follows clear rules)
-          <select id="tRule"><option value="1">1 &mdash; pure judgment calls</option><option value="2">2</option><option value="3" selected>3 &mdash; mostly rules</option><option value="4">4</option><option value="5">5 &mdash; fully rule-based</option></select>
-        </label>
-        <label class="f">Error tolerance (5 = easy to catch &amp; fix)
-          <select id="tErr"><option value="1">1 &mdash; mistakes are costly</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5 &mdash; low stakes</option></select>
-        </label>
-        <label class="f">Data safety (5 = non-sensitive data)
-          <select id="tSens"><option value="1">1 &mdash; highly sensitive</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5 &mdash; public/internal</option></select>
-        </label>
-        <label class="f">Reversibility (5 = easy to undo)
-          <select id="tRev"><option value="1">1 &mdash; irreversible</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5 &mdash; fully reversible</option></select>
-        </label>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-        <button type="submit" class="btn btn-primary" id="auditAddBtn">+ Add task</button>
-        <button type="button" class="btn" id="auditCancelBtn" style="display:none">Cancel edit</button>
-        <span class="hint" style="margin:0">Ratings run 1&ndash;5; higher = better automation candidate (except where noted).</span>
-      </div>
-    </form>
-  </div>
-
-  <div class="card" style="margin-top:14px">
-    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between">
-      <div>
-        <h3 style="margin-bottom:2px">Your hit list</h3>
-        <p class="hint" style="margin:0">Sorted by automation priority score (0&ndash;100). Weekly hours feed the annual cost, using the loaded hourly rate below.</p>
-      </div>
-      <label class="f" style="max-width:220px">Loaded hourly cost ($)<input type="number" id="auditRate" min="0" step="1" value="45"></label>
-    </div>
-    <div id="auditTableWrap" style="margin-top:12px"></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px" class="no-print">
-      <button class="btn btn-sm" id="clearExamples">Clear the 3 example tasks</button>
-      <span class="hint" style="margin:0;align-self:center">Examples are pre-filled so you can see how scoring works &mdash; delete them and add your own.</span>
-    </div>
-  </div>
+<section>
+ <div class="section-head"><h2>The Book at a Glance</h2></div>
+ <div class="root"><div class="ram">RAM</div><p>One name · Twelve expressions · Countless human stories</p></div>
+ <div class="stem"></div>
+ <div class="arc-grid">
+  <div class="arc" style="--accent:#bd6734"><b>I · THE INNER HUMAN</b><span>Greeting · Sorrow · Instinct · Conscience</span></div>
+  <div class="arc" style="--accent:#a34f37"><b>II · THE MORAL HUMAN</b><span>Moral sensitivity · Uncertainty</span></div>
+  <div class="arc" style="--accent:#66805b"><b>III · FAITH AND ACTION</b><span>Trust · Justice · Purposeful action</span></div>
+  <div class="arc" style="--accent:#587487"><b>IV · SOCIETY AND EXISTENCE</b><span>Governance · Resilience · Mortality</span></div>
+ </div>
+ <div class="legend">
+  <span><i class="dot" style="--c:#bd6734"></i>Human emotions</span>
+  <span><i class="dot" style="--c:#a34f37"></i>Conscience & morality</span>
+  <span><i class="dot" style="--c:#66805b"></i>Faith & action</span>
+  <span><i class="dot" style="--c:#587487"></i>Society & existence</span>
+ </div>
 </section>
 
-<!-- ================= PILOT CHECKLIST ================= -->
-<section class="page" id="pilot">
-  <div class="section-head">
-    <span class="chchip">Ch. 6 &mdash; The P.I.L.O.T. Framework</span>
-    <h2>P.I.L.O.T. Checklist</h2>
-    <p class="sub">Your repeatable build method. Every agent you deploy should pass all 22 steps &mdash; and "Taper" is the step everyone skips and every disaster traces back to. Progress saves automatically; reset it when you start your next agent.</p>
-  </div>
-
-  <div class="overall">
-    <span class="big" id="pilotPct">0%</span>
-    <div class="bar"><i id="pilotBar" style="width:0%"></i></div>
-    <span class="pct" id="pilotCount" style="font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap">0 of 22 steps</span>
-    <button class="btn btn-sm btn-danger" id="pilotReset" style="margin-left:auto">Reset checklist</button>
-  </div>
-
-  <div class="card" id="pilotWrap"></div>
-
-  <div class="card" style="margin-top:14px;background:#fffbeb;border-color:#fde68a">
-    <h3>&#9989; Before you launch &mdash; the four questions</h3>
-    <p class="sub" style="margin-bottom:0">If you can't answer all four with specifics, you're not ready to go live: <b>1)</b> What exactly triggers this agent? <b>2)</b> What does its output look like when it's right? <b>3)</b> Who reviews what, and how often? <b>4)</b> How do I turn it off in under a minute?</p>
-  </div>
-</section>
-<!-- ================= RECIPE LIBRARY ================= -->
-<section class="page" id="recipes">
-  <div class="section-head">
-    <span class="chchip">Ch. 7 &mdash; Ten Workflows to Steal</span>
-    <h2>Recipe Library</h2>
-    <p class="sub">Each recipe gives you the trigger, the tools, guardrails, and a ready-to-adapt instruction skeleton with <b>{{placeholders}}</b> you fill in. Copy the skeleton into your agent platform, replace the placeholders, and run it through the P.I.L.O.T. checklist before it touches live work.</p>
-  </div>
-  <div class="searchrow"><input type="search" id="recipeSearch" placeholder="Search recipes (e.g. invoice, onboarding, tickets)&hellip;" aria-label="Search recipes"></div>
-  <div class="filters" id="recipeFilters"></div>
-  <div class="grid" id="recipeWrap"></div>
-  <p class="hint" style="margin-top:14px">Hours-saved estimates are typical for a 20&ndash;100 person department &mdash; replace them with your own numbers from the Busywork Audit before quoting them anywhere.</p>
+<section>
+ <div class="section-head"><h2>The Twelve Expressions</h2></div>
+ <div class="chapters">
+  <article class="card c1"><div class="num">Chapter 01</div><h3>Ram Ram — The Greeting</h3><div class="tagline">A Greeting Can Carry a Civilization.</div><p>How a simple exchange can carry blessing, recognition, equality, remembrance and cultural memory.</p><span class="theme-label">Belonging & remembrance</span></article>
+  <article class="card c2"><div class="num">Chapter 02</div><h3>Hey Ram</h3><div class="tagline">When Words Fail, the Heart Calls Upward.</div><p>The cry of sorrow and helplessness — the human search for meaning when control reaches its limits.</p><span class="theme-label">Suffering & surrender</span></article>
+  <article class="card c3"><div class="num">Chapter 03</div><h3>Arey Ram</h3><div class="tagline">The Subconscious Speaks Before the Mind Has Time to Think.</div><p>An instinctive response to surprise, pain and disruption, revealing the vocabulary embedded within us.</p><span class="theme-label">Instinct & vulnerability</span></article>
+  <article class="card c4"><div class="num">Chapter 04</div><h3>Hay Ram</h3><div class="tagline">The Hardest Witness to Face Is the One Within.</div><p>A moment of regret and moral discomfort, when the inner witness makes itself heard.</p><span class="theme-label">Conscience & regret</span></article>
+  <article class="card c5"><div class="num">Chapter 05</div><h3>Ram Ram!</h3><div class="tagline">Some Things Should Still Shock the Human Conscience.</div><p>The language of moral shock — our instinctive refusal to become indifferent to wrongdoing.</p><span class="theme-label">Moral sensitivity</span></article>
+  <article class="card c6"><div class="num">Chapter 06</div><h3>Ram Jaane</h3><div class="tagline">Wisdom Begins Where Certainty Ends.</div><p>An expression of intellectual humility: accepting the limits of knowledge and learning to live with uncertainty.</p><span class="theme-label">Uncertainty & humility</span></article>
+  <article class="card c7"><div class="num">Chapter 07</div><h3>Ram Bharose</h3><div class="tagline">Do Your Part. Then Trust What Lies Beyond Your Hands.</div><p>Faith after effort — fulfilling responsibility without pretending to control every outcome.</p><span class="theme-label">Duty & trust</span></article>
+  <article class="card c8"><div class="num">Chapter 08</div><h3>Ram Duhai</h3><div class="tagline">When Human Justice Falls Short, the Search for a Higher Witness Begins.</div><p>An appeal to moral authority when truth is denied and ordinary systems of justice seem insufficient.</p><span class="theme-label">Justice & truth</span></article>
+  <article class="card c9"><div class="num">Chapter 09</div><h3>Rambaan</h3><div class="tagline">The Best Solution Is Not the Strongest. It Is the Most Precise.</div><p>The metaphor of the perfect remedy: clarity of aim, proportionate action and purposeful effectiveness.</p><span class="theme-label">Precision & action</span></article>
+  <article class="card c10"><div class="num">Chapter 10</div><h3>Ram Rajya</h3><div class="tagline">Good Governance Begins When Power Becomes Responsibility.</div><p>An enduring ideal of ethical governance, where authority is restrained by justice and responsibility.</p><span class="theme-label">Governance & dharma</span></article>
+  <article class="card c11"><div class="num">Chapter 11</div><h3>Nirbal Ke Bal Ram</h3><div class="tagline">The Greatest Strength Is Sometimes the Strength No One Can See.</div><p>The resilience of the powerless — inner courage, hope and the strength to continue.</p><span class="theme-label">Resilience & hope</span></article>
+  <article class="card c12"><div class="num">Chapter 12</div><h3>Ram Naam Satya Hai</h3><div class="tagline">The Last Words Spoken Over the Dead Are Meant for the Living.</div><p>A final encounter with mortality, impermanence, truth and the remembrance that remains after a life ends.</p><span class="theme-label">Mortality & remembrance</span></article>
+ </div>
 </section>
 
-<!-- ================= ROI CALCULATOR ================= -->
-<section class="page" id="roi">
-  <div class="section-head">
-    <span class="chchip">Ch. 11 &mdash; Proving It Works</span>
-    <h2>ROI Calculator</h2>
-    <p class="sub">The SMB formula from Chapter 11: <b>hours saved &times; loaded hourly cost &minus; tool cost &minus; maintenance time</b>. Fill in the numbers for one agent (or a whole portfolio) and the calculator does the rest. The loaded hourly cost here is shared with the Busywork Audit.</p>
-  </div>
-
-  <div class="card">
-    <h3>Your numbers</h3>
-    <div class="frow">
-      <label class="f">Hours saved per week<input type="number" id="roiHours" min="0" step="0.5" value="6"></label>
-      <label class="f">Loaded hourly cost ($)<input type="number" id="roiRate" min="0" step="1" value="45"></label>
-      <label class="f">Tool &amp; platform cost / month ($)<input type="number" id="roiTool" min="0" step="1" value="40"></label>
-      <label class="f">Maintenance hours / month<input type="number" id="roiMaint" min="0" step="0.5" value="2"></label>
-      <label class="f">One-time setup hours<input type="number" id="roiSetup" min="0" step="0.5" value="6"></label>
-    </div>
-    <p class="hint">Tip: "loaded" hourly cost = salary + benefits + overhead &divide; paid hours. If you don't know it, $40&ndash;$60 is a reasonable SMB starting point. 4.33 weeks/month is used for weekly&rarr;monthly conversion.</p>
-  </div>
-
-  <div class="roi-grid" id="roiStats">
-    <div class="stat"><div class="l">Gross monthly value</div><div class="v" id="roGross">&mdash;</div></div>
-    <div class="stat"><div class="l">Monthly costs</div><div class="v" id="roCost">&mdash;</div></div>
-    <div class="stat hl"><div class="l">Net per month</div><div class="v" id="roNet">&mdash;</div></div>
-    <div class="stat hl"><div class="l">Net per year</div><div class="v" id="roYear">&mdash;</div></div>
-    <div class="stat"><div class="l">Payback on setup</div><div class="v" id="roPay">&mdash;</div></div>
-    <div class="stat"><div class="l">Hours &rarr; full-time eq.</div><div class="v" id="roFte">&mdash;</div></div>
-  </div>
-
-  <div class="card">
-    <h3>Monthly value vs. monthly cost</h3>
-    <div class="roi-bars">
-      <div class="row"><span>Value</span><div class="bar"><i id="roiBarV" style="width:100%;background:linear-gradient(90deg,#0d9488,#16a34a)"></i></div></div>
-      <div class="row"><span>Cost</span><div class="bar"><i id="roiBarC" style="width:30%"></i></div></div>
-    </div>
-    <p class="hint" id="roiVerdict"></p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px" class="no-print">
-      <button class="btn btn-primary btn-sm" id="roiCopy">&#128203; Copy boss-ready summary</button>
-      <span class="hint" style="margin:0;align-self:center">Pastes straight into your 3-slide internal pitch (Ch. 10).</span>
-    </div>
-  </div>
-</section>
-<!-- ================= AGENT POLICY BUILDER ================= -->
-<section class="page" id="policy">
-  <div class="section-head">
-    <span class="chchip">Ch. 8 &mdash; Data, Privacy &amp; the Calm-Boss Memo</span>
-    <h2>Agent Policy Builder</h2>
-    <p class="sub">Fill this in once, get a one-page policy you can circulate the same day. It covers the four things every SMB policy needs: which tools are approved, what never goes into an agent, where humans stay in the loop, and what you demand from vendors.</p>
-  </div>
-
-  <div class="card">
-    <h3>1. The basics</h3>
-    <div class="frow">
-      <label class="f">Company / team name<input type="text" id="polCo" placeholder="e.g. Northgate Logistics" maxlength="60"></label>
-      <label class="f">Policy owner (name &amp; title)<input type="text" id="polOwner" placeholder="e.g. Sam Rivera, Ops Manager" maxlength="60"></label>
-      <label class="f">Effective date<input type="date" id="polDate"></label>
-      <label class="f">Human checkpoint rule
-        <select id="polCheck">
-          <option value="every external action">A human approves every external action (sends, posts, orders)</option>
-          <option value="every customer-visible output">A human approves every customer-visible output</option>
-          <option value="daily batch review">Daily batch review &mdash; agent works, owner reviews each morning</option>
-          <option value="weekly sample review">Weekly sample review &mdash; agent runs, 10% audited weekly</option>
-        </select>
-      </label>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>2. Approved tools</h3>
-    <p class="hint">Tick what your company actually uses. Unticked tools are <b>not</b> approved for company work until the owner signs off.</p>
-    <div id="polTools">
-      <label class="checkline"><input type="checkbox" value="ChatGPT (business plan)"> ChatGPT (business plan)</label>
-      <label class="checkline"><input type="checkbox" value="Claude (team plan)"> Claude (team plan)</label>
-      <label class="checkline"><input type="checkbox" value="Microsoft 365 Copilot"> Microsoft 365 Copilot</label>
-      <label class="checkline"><input type="checkbox" value="Google Workspace AI (Gemini)"> Google Workspace AI (Gemini)</label>
-      <label class="checkline"><input type="checkbox" value="Zapier / Zapier Agents"> Zapier / Zapier Agents</label>
-      <label class="checkline"><input type="checkbox" value="Make"> Make</label>
-      <label class="checkline"><input type="checkbox" value="n8n (self-hosted)"> n8n (self-hosted)</label>
-      <label class="checkline"><input type="checkbox" value="Airtable + AI"> Airtable + AI</label>
-      <label class="checkline"><input type="checkbox" id="polOtherChk"> Other: <input type="text" id="polOther" placeholder="name the tool" maxlength="60" style="width:auto;flex:1;margin-left:6px" disabled></label>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>3. The never-feed list</h3>
-    <p class="hint">These are locked into the generated policy &mdash; they apply to every tool, every agent, no exceptions without the policy owner in writing.</p>
-    <div class="checkline locked"><span>&#128274; Customer personal data (names + contact details, order histories, addresses)</span></div>
-    <div class="checkline locked"><span>&#128274; Payment and banking information of any kind</span></div>
-    <div class="checkline locked"><span>&#128274; Contracts, legal documents, and anything marked confidential</span></div>
-    <div class="checkline locked"><span>&#128274; HR records: salaries, performance notes, health or disciplinary matters</span></div>
-    <div class="checkline locked"><span>&#128274; Passwords, API keys, and credentials (paste nothing you wouldn't shout across the office)</span></div>
-  </div>
-
-  <div class="card">
-    <h3>4. Vendor requirements</h3>
-    <p class="hint">The questions from Chapter 8, turned into commitments. Tick the ones you'll require before any new AI tool touches company data.</p>
-    <div id="polVendor">
-      <label class="checkline"><input type="checkbox" value="Our data is never used to train the vendor's models"> Our data is never used to train the vendor's models</label>
-      <label class="checkline"><input type="checkbox" value="We can export or delete our data on request, in full"> We can export or delete our data on request, in full</label>
-      <label class="checkline"><input type="checkbox" value="Data is stored in our region and we know where"> Data is stored in our region and we know where</label>
-      <label class="checkline"><input type="checkbox" value="Retention on our content is 30 days or less (or off by default)"> Retention on our content is 30 days or less (or off by default)</label>
-      <label class="checkline"><input type="checkbox" value="Access is via SSO or unique named accounts only &mdash; no shared logins"> Access is via SSO or unique named accounts only &mdash; no shared logins</label>
-    </div>
-    <button class="btn btn-primary" id="polGen" style="margin-top:12px">&#9889; Generate my one-page policy</button>
-  </div>
-
-  <div class="card">
-    <h3>Your policy</h3>
-    <p class="hint">Copy it into a doc, or download it as a text file. Print it, circulate it, review it quarterly.</p>
-    <textarea id="policyOut" readonly placeholder="Fill in the fields above and press Generate&hellip;"></textarea>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px" class="no-print">
-      <button class="btn btn-sm" id="polCopy">&#128203; Copy</button>
-      <button class="btn btn-sm" id="polDownload">&#11015;&#65039; Download .txt</button>
-    </div>
-  </div>
+<section>
+ <div class="section-head"><h2>The Journey Through Human Experience</h2></div>
+ <div class="journey">
+  <div class="step"><b>REMEMBER</b><small>Greeting</small></div><div class="arrow">→</div>
+  <div class="step"><b>FEEL</b><small>Sorrow · Surprise</small></div><div class="arrow">→</div>
+  <div class="step"><b>REFLECT</b><small>Conscience · Moral shock</small></div><div class="arrow">→</div>
+  <div class="step"><b>ACCEPT</b><small>Uncertainty · Trust</small></div><div class="arrow">→</div>
+  <div class="step"><b>ACT</b><small>Justice · Precision</small></div><div class="arrow">→</div>
+  <div class="step"><b>ASPIRE</b><small>Governance · Resilience</small></div><div class="arrow">→</div>
+  <div class="step"><b>REMEMBER</b><small>Mortality · Truth</small></div>
+ </div>
 </section>
 
-<!-- ================= TRUST LADDER ================= -->
-<section class="page" id="trust">
-  <div class="section-head">
-    <span class="chchip">Ch. 9 &mdash; When Agents Fail &middot; The Trust Ladder</span>
-    <h2>Trust Ladder &amp; Failure Modes</h2>
-    <p class="sub">An agent earns autonomy one rung at a time. Click a rung to see what it must prove before you promote it. Below: the five failure modes, how to spot them, and the fix.</p>
-  </div>
-
-  <div class="rungs">
-    <div class="rung" tabindex="0" role="button" aria-expanded="false">
-      <div class="lvl" style="background:#64748b">L1</div>
-      <div>
-        <h4>Assist &mdash; it answers, you work</h4>
-        <div class="peek">The agent answers questions and drafts nothing. You're building a knowledge base of what it gets right.</div>
-        <div class="body"><b>Promote when:</b> its answers are accurate on 20+ of your real, historical cases.<ul><li>Keep it read-only: no connections to tools it could act through.</li><li>Log every wrong answer &mdash; that list becomes your instruction upgrades.</li></ul></div>
-      </div>
-    </div>
-    <div class="rung" tabindex="0" role="button" aria-expanded="false">
-      <div class="lvl" style="background:#0d9488">L2</div>
-      <div>
-        <h4>Draft &mdash; it writes, you approve</h4>
-        <div class="peek">The agent produces the work; a human reviews and approves every single item before it goes anywhere.</div>
-        <div class="body"><b>Promote when:</b> two consecutive weeks where your edits are mostly cosmetic (typos, tone) rather than corrections of fact.<ul><li>Track your edit rate &mdash; it's the promotion evidence.</li><li>If you find yourself rubber-stamping, that's the signal, not a shortcut.</li></ul></div>
-      </div>
-    </div>
-    <div class="rung" tabindex="0" role="button" aria-expanded="false">
-      <div class="lvl" style="background:#4f46e5">L3</div>
-      <div>
-        <h4>Execute &mdash; it acts, you watch exceptions</h4>
-        <div class="peek">The agent acts on routine items by itself; you review the exceptions and sample the rest.</div>
-        <div class="body"><b>Promote when:</b> exception rate under ~5% for a month AND you've rehearsed the rollback.<ul><li>External actions still carry a checkpoint (send to a person, not the world).</li><li>Weekly: skim the log, sample 10 items, ask "would I have done that?"</li></ul></div>
-      </div>
-    </div>
-    <div class="rung" tabindex="0" role="button" aria-expanded="false">
-      <div class="lvl" style="background:#16a34a">L4</div>
-      <div>
-        <h4>Autonomous &mdash; routine only, monitored</h4>
-        <div class="peek">The agent runs the process end-to-end for routine cases. Humans handle exceptions and audit monthly.</div>
-        <div class="body"><b>Conditions that must stay true:</b> 30 clean days before promotion, a rehearsed kill switch, and a monthly audit that samples real outputs against real rules.<ul><li>Scope is frozen: new cases or edge cases go to humans, always.</li><li>Any process change (pricing, policy, tools) demotes it to L2 until re-tested.</li></ul></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-head">
-    <h3 style="font-size:1.15rem">The five failure modes &mdash; spot, fix, prevent</h3>
-    <p class="sub">From the Friday 20-minute review in Chapter 9. If a failure repeats twice, upgrade the instruction &mdash; not your vigilance.</p>
-  </div>
-  <details class="acc"><summary>&#127919; Confident wrong answers <span class="arr">&#9654;</span></summary><div class="body">It sounds certain and is wrong: a made-up policy, a wrong figure, a hallucinated customer detail.<ul><li><b>Spot:</b> the answer is fluent but unsourced, or contradicts your system of record.</li><li><b>Fix:</b> add worked examples of correct output; require it to cite the data it used; keep the human checkpoint on anything factual.</li><li><b>Prevent:</b> the golden rule &mdash; never let the agent invent numbers. If the data isn't in its sources, it must say "not found".</li></ul></div></details>
-  <details class="acc"><summary>&#128260; Stale data <span class="arr">&#9654;</span></summary><div class="body">It works from last quarter's price sheet or a departed employee's contact details.<ul><li><b>Spot:</b> outputs referencing people, prices, or products you've changed recently.</li><li><b>Fix:</b> point it at live sources (Sheets, CRM fields) instead of pasted text; add "if a record looks older than 90 days, flag it" to instructions.</li><li><b>Prevent:</b> quarterly source audit &mdash; list every data source your agents read and re-verify it.</li></ul></div></details>
-  <details class="acc"><summary>&#128161; Silent failures <span class="arr">&#9654;</span></summary><div class="body">Nothing crashes &mdash; the agent just quietly stops producing, and you notice three weeks late.<ul><li><b>Spot:</b> a drop in output volume in your weekly log; an empty folder where drafts usually appear.</li><li><b>Fix:</b> add a heartbeat: "if you processed zero items this week, say so". Configure platform alerts for run failures.</li><li><b>Prevent:</b> the Friday 20-minute review exists precisely because silence is the default failure mode.</li></ul></div></details>
-  <details class="acc"><summary>&#128279; Broken connections <span class="arr">&#9654;</span></summary><div class="body">An API token expired, a password changed, a tool updated &mdash; and the handoff dies mid-chain.<ul><li><b>Spot:</b> error emails from your platform, or tasks stuck in "waiting".</li><li><b>Fix:</b> re-authenticate, then re-run the last batch manually &mdash; don't assume the gap filled itself.</li><li><b>Prevent:</b> one owner per connection, calendar reminder before token/service expiries, and a note in the agent's entry about what it depends on.</li></ul></div></details>
-  <details class="acc"><summary>&#127919; Scope drift <span class="arr">&#9654;</span></summary><div class="body">The helpful intern problem: it starts doing more than you asked &mdash; replying to things it shouldn't, skipping steps "for efficiency".<ul><li><b>Spot:</b> outputs in places you never wired it to touch; steps in its summaries that aren't in your instructions.</li><li><b>Fix:</b> restate the boundary in the instructions ("you do exactly these three steps and nothing else"); version your prompts so you can diff what changed.</li><li><b>Prevent:</b> every instruction edit is deliberate and logged &mdash; never let a fix accumulate as vague "just be smarter" language.</li></ul></div></details>
+<section>
+ <div class="section-head"><h2>Where the Journey Returns</h2></div>
+ <div class="epilogue">
+  <div class="kicker">Epilogue</div>
+  <div class="word">Ram</div>
+  <h3>A Civilization Lives in What It Speaks Without Thinking</h3>
+  <p>After twelve expressions and twelve journeys through human experience, the book returns to one word. The name remains; the human situation changes. What emerges is a reflection on language as cultural memory — and on the countless lives that give familiar words their meaning.</p>
+ </div>
 </section>
-<!-- ================= 90-DAY ROADMAP ================= -->
-<section class="page" id="roadmap">
-  <div class="section-head">
-    <span class="chchip">Ch. 11 &mdash; The 90-Day Roadmap &middot; Ch. 12 &mdash; Your 30-60-90</span>
-    <h2>90-Day Roadmap</h2>
-    <p class="sub">The book's milestones, pre-filled and editable. Tick items off as you go &mdash; at day 90, export the summary and take it to the owner with your ROI numbers.</p>
-  </div>
-  <div class="grid" id="roadmapWrap" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px" class="no-print">
-    <button class="btn btn-primary btn-sm" id="rmCopy">&#128203; Copy progress summary</button>
-    <button class="btn btn-sm" id="rmReset">&#8635; Restore original milestones</button>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="foot-in">
-    <div>
-      <b style="color:var(--ink)">The Department Automator</b> &mdash; Book Companion<br>
-      Companion workbook for readers. All data stays in this browser &middot; &copy; 2026
-    </div>
-    <div class="links">
-      <button class="btn btn-sm" id="exportData">&#11015;&#65039; Export my data</button>
-      <button class="btn btn-sm btn-danger" id="resetData">&#128465;&#65039; Reset everything</button>
-    </div>
-  </div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<footer class="footer">A reader’s map to <em>When India Says “Ram”</em> · Mohan Krishnamurthy<br>Explore the expressions in sequence, or follow the theme that speaks to you.</footer>
+</div>
 <script>
-"use strict";
-/* ============ helpers ============ */
-const $ = (id) => document.getElementById(id);
-const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt$ = (n) => "$" + Math.round(n).toLocaleString("en-US");
-const fmtN = (n, d) => Number(n).toLocaleString("en-US", {maximumFractionDigits: d == null ? 1 : d});
-
-let toastTimer = null;
-function toast(msg) {
-  const t = $("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
-}
-
-async function copyText(txt, okMsg) {
-  try {
-    await navigator.clipboard.writeText(txt);
-    toast(okMsg || "Copied to clipboard");
-  } catch (e) {
-    const ta = document.createElement("textarea");
-    ta.value = txt;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); toast(okMsg || "Copied to clipboard"); }
-    catch (_) { toast("Copy failed — please select and copy manually"); }
-    ta.remove();
-  }
-}
-
-function downloadTxt(filename, text) {
-  const blob = new Blob([text], {type: "text/plain;charset=utf-8"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-}
-
-/* ============ state ============ */
-const KEY = "deptAutomatorCompanion_v1";
-let S = loadState();
-function loadState() {
-  try { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : {}; }
-  catch (e) { return {}; }
-}
-function saveState() {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full or blocked */ }
-}
-
-/* ============ navigation ============ */
-function go(id) {
-  const target = document.getElementById(id) ? id : "home";
-  $$(".page").forEach((p) => p.classList.toggle("active", p.id === target));
-  $$(".tab").forEach((t) => {
-    const on = t.dataset.go === target;
-    t.classList.toggle("active", on);
-    if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
-  });
-  if (location.hash !== "#" + target) history.replaceState(null, "", "#" + target);
-  window.scrollTo(0, 0);
-}
-function navInit() {
-  $$("[data-go]").forEach((el) => {
-    el.addEventListener("click", () => go(el.dataset.go));
-  });
-  window.addEventListener("hashchange", () => go(location.hash.slice(1)));
-  go(location.hash.slice(1) || "home");
-}
-/* ============ busywork audit ============ */
-let auditEditingId = null;
-let auditRateEls = [];
-
-const AUDIT_SEED = [
-  {id: "ex1", name: "Chasing unpaid invoices by email", who: "Finance", freq: 15, min: 8, rule: 5, err: 5, sens: 3, rev: 5, ex: true},
-  {id: "ex2", name: "Compiling the weekly ops report", who: "Ops", freq: 1, min: 120, rule: 4, err: 4, sens: 4, rev: 5, ex: true},
-  {id: "ex3", name: "Sorting & first-replying support emails", who: "Support", freq: 40, min: 4, rule: 3, err: 4, sens: 2, rev: 4, ex: true}
-];
-
-function auditCompute(t) {
-  const rate = Number(S.settings && S.settings.rate) || 0;
-  const hrs = (Number(t.freq) || 0) * (Number(t.min) || 0) / 60;
-  const hoursFactor = Math.min(hrs / 5, 1); // 5+ hrs/week = full marks
-  const score = Math.round(hoursFactor * 40 + ((Number(t.rule) + Number(t.err) + Number(t.sens) + Number(t.rev)) / 20) * 60);
-  let verdict, vClass;
-  if (score >= 72)      { verdict = "Start here"; vClass = "v-start"; }
-  else if (score >= 55) { verdict = "Strong candidate"; vClass = "v-strong"; }
-  else if (score >= 35) { verdict = "Automate later"; vClass = "v-later"; }
-  else                  { verdict = "Keep manual (for now)"; vClass = "v-manual"; }
-  return {hrs, score, verdict, vClass, annualCost: hrs * 52 * rate};
-}
-
-function auditRowsHTML() {
-  const tasks = (S.audit && S.audit.tasks) ? S.audit.tasks.slice() : [];
-  if (!tasks.length) {
-    return '<div class="empty">No tasks yet — add your first recurring task above, or keep the examples to explore.</div>';
-  }
-  tasks.sort((a, b) => auditCompute(b).score - auditCompute(a).score);
-  let rows = "";
-  tasks.forEach((t) => {
-    const c = auditCompute(t);
-    rows += '<tr>'
-      + '<td><b>' + esc(t.name) + '</b>' + (t.who ? '<br><span class="mini">Who: ' + esc(t.who) + '</span>' : '') + (t.ex ? '<br><span class="mini">example</span>' : '') + '</td>'
-      + '<td class="mini">' + fmtN(c.hrs, 1) + ' h/wk<br>' + fmtN(c.hrs * 52, 0) + ' h/yr</td>'
-      + '<td class="mini">' + (c.annualCost > 0 ? fmt$(c.annualCost) + '/yr' : "&mdash;") + '</td>'
-      + '<td><div class="score-badge ' + c.vClass + '">' + c.score + '</div><div class="verdict">' + c.verdict + '</div></td>'
-      + '<td class="mini">Rules ' + t.rule + " &middot; Toler. " + t.err + '<br>Safety ' + t.sens + " &middot; Undo " + t.rev + '</td>'
-      + '<td style="white-space:nowrap"><button class="btn btn-sm" data-aedit="' + esc(t.id) + '">Edit</button> <button class="btn btn-sm btn-danger" data-adel="' + esc(t.id) + '">&times;</button></td>'
-      + '</tr>';
-  });
-  return '<div class="tbl-wrap"><table><thead><tr><th>Task</th><th>Hours</th><th>Cost</th><th>Priority</th><th>Ratings</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>";
-}
-
-function renderAudit() {
-  const wrap = $("auditTableWrap");
-  if (wrap) wrap.innerHTML = auditRowsHTML();
-  const hasEx = S.audit && S.audit.tasks && S.audit.tasks.some((t) => t.ex);
-  $("clearExamples").style.display = hasEx ? "" : "none";
-}
-
-function auditInit() {
-  if (!S.audit) S.audit = {tasks: AUDIT_SEED.slice()};
-  if (!S.settings) S.settings = {rate: 45};
-
-  const form = $("auditForm");
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const t = {
-      id: auditEditingId || ("t" + Date.now()),
-      name: $("tName").value.trim(),
-      who: $("tWho").value.trim(),
-      freq: Number($("tFreq").value) || 0,
-      min: Number($("tMin").value) || 0,
-      rule: Number($("tRule").value),
-      err: Number($("tErr").value),
-      sens: Number($("tSens").value),
-      rev: Number($("tRev").value)
-    };
-    if (!t.name) { toast("Give the task a name first"); return; }
-    if (auditEditingId) {
-      const i = S.audit.tasks.findIndex((x) => x.id === auditEditingId);
-      if (i >= 0) S.audit.tasks[i] = t;
-      toast("Task updated");
-    } else {
-      S.audit.tasks.push(t);
-      toast("Task added");
-    }
-    auditCancelEdit();
-    saveState();
-    renderAudit();
-  });
-
-  $("auditCancelBtn").addEventListener("click", auditCancelEdit);
-  $("clearExamples").addEventListener("click", () => {
-    S.audit.tasks = S.audit.tasks.filter((t) => !t.ex);
-    saveState();
-    renderAudit();
-    toast("Examples cleared");
-  });
-
-  $("auditTableWrap").addEventListener("click", (e) => {
-    const editBtn = e.target.closest("[data-aedit]");
-    const delBtn = e.target.closest("[data-adel]");
-    if (editBtn) {
-      const t = S.audit.tasks.find((x) => x.id === editBtn.dataset.aedit);
-      if (!t) return;
-      auditEditingId = t.id;
-      $("tName").value = t.name;
-      $("tWho").value = t.who || "";
-      $("tFreq").value = t.freq;
-      $("tMin").value = t.min;
-      $("tRule").value = t.rule;
-      $("tErr").value = t.err;
-      $("tSens").value = t.sens;
-      $("tRev").value = t.rev;
-      $("auditAddBtn").textContent = "Save changes";
-      $("auditCancelBtn").style.display = "";
-      $("auditFormTitle").textContent = "Editing: " + t.name;
-      $("tName").focus();
-      window.scrollTo({top: 0, behavior: "smooth"});
-    }
-    if (delBtn) {
-      S.audit.tasks = S.audit.tasks.filter((x) => x.id !== delBtn.dataset.adel);
-      if (auditEditingId === delBtn.dataset.adel) auditCancelEdit();
-      saveState();
-      renderAudit();
-      toast("Task deleted");
-    }
-  });
-
-  rateBind($("auditRate"));
-  renderAudit();
-}
-
-function auditCancelEdit() {
-  auditEditingId = null;
-  $("auditForm").reset();
-  $("auditAddBtn").textContent = "+ Add task";
-  $("auditCancelBtn").style.display = "none";
-  $("auditFormTitle").textContent = "Add a recurring task";
-}
-
-/* shared loaded-hourly-rate binding (audit + roi stay in sync) */
-function rateBind(el) {
-  if (!el) return;
-  auditRateEls.push(el);
-  el.value = S.settings.rate || 45;
-  el.addEventListener("input", () => {
-    S.settings.rate = Number(el.value) || 0;
-    auditRateEls.forEach((o) => { if (o !== el) o.value = el.value; });
-    saveState();
-    renderAudit();
-    roiCalc();
-  });
-}
-
-/* ============ P.I.L.O.T. checklist ============ */
-const PILOT = [
-  {k: "P", title: "P — Pick the process", color: "#64748b", items: [
-    "Chosen from my Busywork Audit hit list (top score or best story)",
-    "It's frequent, rule-based, and low-risk — not a judgment-call process",
-    "I can describe the current process end-to-end on one page",
-    "The process owner agrees to a pilot and knows what changes"
-  ]},
-  {k: "I", title: "I — Inventory inputs, outputs & rules", color: "#0d9488", items: [
-    "Inputs listed: every document, email, form, and data source it reads",
-    "Outputs defined: what exactly the agent produces, in what format",
-    "Unwritten rules captured (\"always CC finance\", \"skip VIP accounts\")",
-    "Exceptions from the last 30 days reviewed and written down",
-    "Escalation path named: who the agent hands off to, and how"
-  ]},
-  {k: "L", title: "L — Lay out the instructions", color: "#4f46e5", items: [
-    "Role and objective written in plain English (a job description, not a wish)",
-    "Rules stated as do / don't pairs",
-    "2–3 worked examples included: input in, ideal output out",
-    "Edge cases specified: what to refuse, flag, or escalate — never guess"
-  ]},
-  {k: "O", title: "O — Orchestrate the tools", color: "#7c3aed", items: [
-    "Trigger defined: the exact event that starts the agent",
-    "Tools connected with least-privilege access (read where possible)",
-    "Test data in place — never live customer data for first runs",
-    "Human checkpoint placed before any external action"
-  ]},
-  {k: "T", title: "T — Test and taper", color: "#16a34a", items: [
-    "Red-team run: 20+ real historical cases processed and checked",
-    "Failure log reviewed; instructions fixed for every repeated error",
-    "Week 1: agent drafts, human approves everything (Trust Ladder L2)",
-    "Autonomy widened one rung only after 2 clean weeks",
-    "Rollback plan written: how to pause or kill it in under a minute"
-  ]}
-];
-
-function pilotTotal() { return PILOT.reduce((n, p) => n + p.items.length, 0); }
-function pilotDone() {
-  const c = (S.pilot && S.pilot.checks) || {};
-  let n = 0;
-  PILOT.forEach((p) => p.items.forEach((_, i) => { if (c[p.k + i]) n++; }));
-  return n;
-}
-
-function renderPilot() {
-  const c = (S.pilot && S.pilot.checks) || {};
-  let html = "";
-  PILOT.forEach((p) => {
-    let done = 0;
-    p.items.forEach((_, i) => { if (c[p.k + i]) done++; });
-    const pct = Math.round(done / p.items.length * 100);
-    html += '<div class="phase"><div class="phase-head"><h3 style="color:' + p.color + '">' + esc(p.title) + '</h3>'
-      + '<div class="bar"><i style="width:' + pct + '%"></i></div><span class="pct">' + done + "/" + p.items.length + '</span></div>';
-    p.items.forEach((item, i) => {
-      const id = p.k + i;
-      html += '<label class="ck' + (c[id] ? " done" : "") + '"><input type="checkbox" data-pilot="' + esc(id) + '"' + (c[id] ? " checked" : "") + '><span>' + esc(item) + "</span></label>";
-    });
-    html += "</div>";
-  });
-  $("pilotWrap").innerHTML = html;
-  const total = pilotTotal(), dn = pilotDone();
-  $("pilotPct").textContent = Math.round(dn / total * 100) + "%";
-  $("pilotBar").style.width = Math.round(dn / total * 100) + "%";
-  $("pilotCount").textContent = dn + " of " + total + " steps";
-}
-
-function pilotInit() {
-  if (!S.pilot) S.pilot = {checks: {}};
-  $("pilotWrap").addEventListener("change", (e) => {
-    const cb = e.target.closest("[data-pilot]");
-    if (!cb) return;
-    S.pilot.checks[cb.dataset.pilot] = cb.checked;
-    if (!cb.checked) delete S.pilot.checks[cb.dataset.pilot];
-    saveState();
-    renderPilot();
-  });
-  $("pilotReset").addEventListener("click", () => {
-    S.pilot = {checks: {}};
-    saveState();
-    renderPilot();
-    toast("Checklist reset — good luck with the new agent");
-  });
-  renderPilot();
-}
-/* ============ recipe library ============ */
-const RECIPES = [
-  {id: "r1", title: "Email Triage & Draft Replies", cat: "Email & Inbox", diff: "Easy", tools: "Outlook/Gmail rules + Zapier/Make + ChatGPT or Claude", hours: 3,
-   trigger: "New email arrives in the shared department inbox.",
-   guard: "Drafts only — a human approves every send. Refunds, legal, and \"urgent\" keywords escalate without a draft.",
-   skel: `ROLE: You are the inbox assistant for {{company}}'s {{department}} team.
-OBJECTIVE: Sort every new email into one of four buckets and draft replies where allowed.
-BUCKETS: 1-Action needed (draft a reply) / 2-Info only (file it) / 3-Spam or newsletter (archive) / 4-Escalate to {{owner_name}}.
-RULES:
-- Never send anything. Drafts only — a human approves every send.
-- If the email mentions refunds, legal issues, or "urgent", escalate — do not draft.
-- Match the tone of the saved examples: short, warm, no jargon.
-ESCALATION: Send escalations to {{owner_email}} with a one-line reason.
-OUTPUT: bucket, one-line summary, and a draft reply (bucket 1 only).`},
-  {id: "r2", title: "Lead Follow-Up Sequences", cat: "Sales", diff: "Medium", tools: "CRM (HubSpot/Pipedrive) + agent platform + email", hours: 4,
-   trigger: "New lead lands in the CRM with status \"New\".",
-   guard: "All emails are drafts for the rep to approve. Max 3 touches, then the lead moves to Nurture. Sequence stops the moment the lead replies or books.",
-   skel: `ROLE: You are the follow-up coordinator for {{company}}'s sales team.
-TRIGGER: A new lead lands in {{crm_name}} with status "New".
-OBJECTIVE: Draft a personal 3-touch follow-up sequence over 10 days.
-RULES:
-- Reference the lead's industry and their "what do you need" answer in touch 1.
-- Never promise pricing or delivery dates — link {{booking_link}} instead.
-- Stop the sequence immediately if the lead replies or books a call.
-GUARDRAIL: Every email is a draft for {{rep_name}} to approve. Max 3 touches, then mark "Nurture".
-OUTPUT: 3 draft emails labelled by send-day, plus a one-line personalization note.`},
-  {id: "r3", title: "Invoice Chase-Ups (AR Reminders)", cat: "Finance", diff: "Easy", tools: "Accounting tool (Xero/QuickBooks) + email + agent", hours: 2.5,
-   trigger: "Accounting tool flags an invoice unpaid 7+ days past due.",
-   guard: "Drafts only. Finance owner approves every send. Any dispute freezes reminders instantly.",
-   skel: `ROLE: You are the friendly accounts-receivable assistant for {{company}}.
-TRIGGER: {{accounting_tool}} flags an invoice unpaid {{days_overdue}}+ days past due.
-OBJECTIVE: Draft a reminder email matched to the overdue stage.
-STAGES: 7 days = gentle nudge / 14 days = firm reminder / 30 days = final notice with {{owner_name}} CC'd.
-RULES:
-- Always include the invoice number, amount, and the original due date.
-- Never threaten, never add late fees, never email anyone outside the billing contact on file.
-- If the customer has disputed anything, stop and escalate — do not send reminders.
-GUARDRAIL: Drafts only. {{finance_owner}} approves every send.
-OUTPUT: stage, draft email, and a note if payment terms differ from the contract.`},
-  {id: "r4", title: "Weekly Ops Report Generator", cat: "Operations", diff: "Easy", tools: "Sheets/Airtable + ChatGPT or Claude + Slack/Teams", hours: 2,
-   trigger: "Every Friday 07:00, read the last 7 days of ops data.",
-   guard: "Numbers come only from the named source — missing figure = \"n/a\", never an estimate. Posts as a draft for owner approval.",
-   skel: `ROLE: You are the reporting assistant for {{department}} at {{company}}.
-TRIGGER: Every Friday 07:00, read {{data_source}} (last 7 days).
-OBJECTIVE: Produce the weekly ops summary the team actually reads.
-FORMAT: 1) Three headlines — what moved and why. 2) Metrics table vs. last week with % change. 3) Two risks to watch. 4) One recommendation.
-RULES:
-- Numbers come only from {{data_source}}. If a figure is missing, write "n/a" — never estimate.
-- Flag any metric that moved more than 15% week-over-week.
-- Keep it under 400 words. Plain English, no tool names in headlines.
-GUARDRAIL: Post to {{channel}} as a draft; {{owner_name}} approves before Monday standup.
-OUTPUT: the formatted report + a one-line "data quality" note if sources looked off.`},
-  {id: "r5", title: "Employee Onboarding Orchestrator", cat: "HR & People", diff: "Medium", tools: "HR tool / checklist app + agent + Slack/Teams", hours: 3,
-   trigger: "New hire row appears in the HR tool with a start date.",
-   guard: "Never includes salary, contract, or ID details in any task or message. HR approves every nudge.",
-   skel: `ROLE: You are the onboarding coordinator for {{company}}.
-TRIGGER: A new hire row appears in {{hr_tool}} with a start date.
-OBJECTIVE: Generate and track the onboarding checklist across IT, HR, and the hiring manager.
-RULES:
-- Due dates = start date minus lead times (IT equipment: -10 days; accounts: -3 days; welcome/desk: -1 day).
-- Assign each task to the right owner; draft (never auto-send) a nudge if a task is 2+ days overdue.
-- Never include salary, contract, or ID document details in any task or message.
-GUARDRAIL: Checklist posts to {{channel}}; the HR owner approves any nudge before it goes.
-OUTPUT: checklist with owners and due dates + a Friday status digest.`},
-  {id: "r6", title: "Meeting Notes → Task Dispatcher", cat: "Operations", diff: "Easy", tools: "Transcript/notes folder + Claude/ChatGPT + task tool (Asana/Todoist)", hours: 2.5,
-   trigger: "A meeting transcript or notes file lands in the folder.",
-   guard: "Never invents decisions — ambiguity goes to \"Needs clarification\". Task batch is approved by the meeting owner.",
-   skel: `ROLE: You are the meeting scribe for {{team}}.
-TRIGGER: A meeting transcript or notes file lands in {{folder}}.
-OBJECTIVE: Turn the notes into a clean task list and file the decisions.
-RULES:
-- Every task: action verb, owner (a real name from the attendee list), due date, and the meeting it came from.
-- If no due date was said, propose one and mark it "proposed".
-- Never invent decisions. Anything ambiguous goes under "Needs clarification".
-- Skip small talk and social items.
-GUARDRAIL: Tasks go to {{task_tool}} as drafts; the meeting owner approves the batch.
-OUTPUT: tasks, decisions, open questions — under 250 words total.`},
-  {id: "r7", title: "Quote & Proposal First Drafts", cat: "Sales", diff: "Medium", tools: "CRM + approved template library + Claude/ChatGPT", hours: 4,
-   trigger: "CRM opportunity reaches stage \"Proposal\".",
-   guard: "Pricing comes only from the price sheet — the agent never calculates. Owner reviews pricing line-by-line before anything is sent.",
-   skel: `ROLE: You are the proposal drafter for {{company}}'s {{department}}.
-TRIGGER: A {{crm_name}} opportunity reaches stage "Proposal".
-OBJECTIVE: Assemble a first-draft proposal from our approved template library.
-RULES:
-- Pricing comes ONLY from {{price_sheet}} — never calculate or round numbers yourself.
-- Use the approved scope language for {{service_type}}; do not invent capabilities or SLAs.
-- Personalize only the intro and "their situation" sections, using CRM notes.
-GUARDRAIL: Draft is attached to the CRM record; {{owner_name}} reviews the pricing lines line-by-line before anything is sent.
-OUTPUT: the full draft proposal + a checklist of fields you could not fill.`},
-  {id: "r8", title: "Review & Feedback Responder", cat: "Customer", diff: "Easy", tools: "Review platforms / feedback form + agent", hours: 1.5,
-   trigger: "New public review, or private feedback form submission.",
-   guard: "All responses are drafts awaiting approval. Never argues, never mentions policy numbers, never blames a named employee.",
-   skel: `ROLE: You are the customer-feedback assistant for {{company}}.
-TRIGGER: A new public review ({{platforms}}) or a private feedback form entry.
-OBJECTIVE: Draft a response the brand team can approve.
-RULES:
-- 5 stars with no issue: short thank-you, use the customer's name, one specific detail they mentioned.
-- 3 stars or below: acknowledge the specific problem, no excuses, offer {{fix_path}} — never promise refunds.
-- Never argue, never mention policy numbers, never blame a named employee.
-- Match our voice: warm, plain, 60–90 words.
-GUARDRAIL: All responses are drafts in {{review_tool}}; {{owner_name}} approves every post.
-OUTPUT: draft response + sentiment tag (praise / fixable / escalate).`},
-  {id: "r9", title: "Inventory Reorder Alerts", cat: "Operations", diff: "Medium", tools: "Inventory system + agent + purchasing approval", hours: 2,
-   trigger: "Daily 06:00 read of stock levels.",
-   guard: "Only approved suppliers, only PO drafts — money never moves without a human.",
-   skel: `ROLE: You are the stock-watching assistant for {{company}}'s {{location}} warehouse.
-TRIGGER: Daily 06:00 read of {{inventory_tool}}.
-OBJECTIVE: Draft reorder purchase orders for items below threshold.
-RULES:
-- Reorder quantity = {{reorder_qty}} for each SKU below {{threshold_days}} days of cover.
-- Only suppliers marked "approved" in {{supplier_list}} — never suggest a new vendor.
-- Check open POs first; if one already covers the shortfall, mark "covered" instead.
-- Seasonal or promo SKUs: escalate to {{owner_name}} rather than auto-drafting.
-GUARDRAIL: PO drafts sit in {{inventory_tool}}; purchasing approves every order. Money never moves without a human.
-OUTPUT: PO drafts + a one-line weekly stock-risk summary.`},
-  {id: "r10", title: "Support Ticket Categorizer & Router", cat: "Customer", diff: "Easy", tools: "Helpdesk (Zendesk/Freshdesk) + KB + agent", hours: 3,
-   trigger: "New ticket arrives on any channel.",
-   guard: "Replies are drafts; the agent sends nothing and never closes tickets. Refunds/legal/security tag the owner immediately.",
-   skel: `ROLE: You are the first-response assistant on {{helpdesk}} for {{company}}.
-TRIGGER: A new ticket arrives (any channel).
-OBJECTIVE: Categorize it, prioritize it, and draft the first reply.
-CATEGORIES: billing / technical / shipping / account change / other.
-PRIORITY: P1 if the customer is blocked or angry / P2 for how-to questions / P3 for everything else.
-RULES:
-- Draft replies link a KB article when one matches ({{kb_base}}); if no article fits, say "our team is looking into it" — never improvise an answer.
-- Refunds, legal threats, and security reports: tag {{owner_name}} immediately, no draft.
-- Never close a ticket — only humans close tickets.
-GUARDRAIL: Replies are drafts; the agent sends nothing. {{owner_name}} reviews the day's P1s at 17:00.
-OUTPUT: category, priority, draft reply, KB links used.`}
-];
-const RECIPE_CATS = ["All", "Email & Inbox", "Sales", "Finance", "Operations", "HR & People", "Customer"];
-let recipeCat = "All";
-
-function recipeCardHTML(r) {
-  const dCls = r.diff === "Easy" ? "easy" : "med";
-  return '<div class="card recipe">'
-    + '<div class="meta"><span class="tag cat">' + esc(r.cat) + '</span><span class="tag ' + dCls + '">' + esc(r.diff) + '</span><span class="tag hours">&asymp; ' + fmtN(r.hours, 1) + ' h/week saved</span></div>'
-    + '<h3>' + esc(r.title) + '</h3>'
-    + '<div class="grid2"><span><b>Trigger:</b> ' + esc(r.trigger) + '</span>'
-    + '<span><b>Tools:</b> ' + esc(r.tools) + '</span>'
-    + '<span><b>Guardrails:</b> ' + esc(r.guard) + '</span></div>'
-    + '<div class="skel-label">Instruction skeleton &mdash; replace the {{placeholders}}</div>'
-    + '<pre class="skel">' + esc(r.skel) + '</pre>'
-    + '<div><button class="btn btn-sm" data-rcopy="' + esc(r.id) + '">&#128203; Copy instructions</button>'
-    + '<span class="hint" style="margin-left:10px">Then run it through the <a href="#pilot" data-go="pilot">P.I.L.O.T. checklist</a> before it touches live work.</span></div>'
-    + '</div>';
-}
-
-function renderRecipes() {
-  const q = ($("recipeSearch").value || "").toLowerCase();
-  const list = RECIPES.filter((r) => {
-    const catOk = recipeCat === "All" || r.cat === recipeCat;
-    const hay = (r.title + " " + r.cat + " " + r.tools + " " + r.trigger).toLowerCase();
-    return catOk && (!q || hay.includes(q));
-  });
-  $("recipeWrap").innerHTML = list.length
-    ? '<div style="grid-column:1/-1;display:grid;gap:14px">' + list.map(recipeCardHTML).join("") + "</div>"
-    : '<div class="card empty">No recipes match — try a different word or category.</div>';
-}
-
-function recipesInit() {
-  $("recipeFilters").innerHTML = RECIPE_CATS.map((c) =>
-    '<button class="chipbtn' + (c === recipeCat ? " active" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>").join("");
-  $("recipeFilters").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-cat]");
-    if (!b) return;
-    recipeCat = b.dataset.cat;
-    $$("#recipeFilters .chipbtn").forEach((x) => x.classList.toggle("active", x === b));
-    renderRecipes();
-  });
-  $("recipeSearch").addEventListener("input", renderRecipes);
-  $("recipeWrap").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-rcopy]");
-    if (!b) return;
-    const r = RECIPES.find((x) => x.id === b.dataset.rcopy);
-    if (r) copyText(r.skel, "Instructions copied — paste into your agent platform");
-  });
-  $("recipeWrap").addEventListener("click", (e) => {
-    const a = e.target.closest('[data-go="pilot"]');
-    if (a) { e.preventDefault(); go("pilot"); }
-  });
-  renderRecipes();
-}
-
-/* ============ ROI calculator ============ */
-const ROI_FIELDS = ["roiHours", "roiRate", "roiTool", "roiMaint", "roiSetup"];
-
-function roiNum(id) { const v = Number($(id).value); return isFinite(v) && v > 0 ? v : 0; }
-
-function roiCalc() {
-  const hrs = roiNum("roiHours"), rate = roiNum("roiRate");
-  const tool = roiNum("roiTool"), maint = roiNum("roiMaint"), setup = roiNum("roiSetup");
-  const grossM = hrs * 4.33 * rate;
-  const costM = tool + maint * rate;
-  const netM = grossM - costM;
-  const year = netM * 12;
-  const threeY = year * 3 - setup * rate;
-  const fte = hrs * 52 / 2080;
-
-  $("roGross").textContent = fmt$(grossM);
-  $("roCost").textContent = fmt$(costM);
-  $("roNet").textContent = fmt$(netM);
-  $("roNet").parentElement.className = netM >= 0 ? "stat hl" : "stat warn";
-  $("roYear").textContent = fmt$(year);
-  $("roYear").parentElement.className = netM >= 0 ? "stat hl" : "stat warn";
-  const setupCost = setup * rate;
-  if (netM > 0 && setupCost > 0) {
-    const w = Math.ceil(setupCost / (netM / 4.33));
-    $("roPay").textContent = "\u2248 " + w + " wk" + (w >= 8 && w < 56 ? " (" + fmtN(w / 4.33, 1) + " mo)" : "");
-  } else if (netM > 0) {
-    $("roPay").textContent = "Immediate";
-  } else {
-    $("roPay").textContent = "Not yet";
-  }
-  $("roFte").textContent = fmtN(fte, 2) + " FTE";
-
-  const max = Math.max(grossM, costM, 1);
-  $("roiBarV").style.width = Math.round(grossM / max * 100) + "%";
-  $("roiBarC").style.width = Math.round(costM / max * 100) + "%";
-
-  const v = $("roiVerdict");
-  if (netM <= 0) {
-    v.textContent = "Right now this agent costs more than it saves. Check the hours, the loaded rate, or find a cheaper stack — then look for a process with more volume.";
-  } else if (threeY > setup * rate) {
-    v.textContent = "Verdict: this one pays for itself. Over 3 years it nets about " + fmt$(threeY) + " after setup. Copy the summary below and put it in front of the owner.";
-  } else {
-    v.textContent = "Verdict: marginal. Automating it anyway may still be worth it for speed and error-reduction — but pick a bigger fish from the audit first.";
-  }
-}
-
-function roiSummaryText() {
-  const hrs = roiNum("roiHours"), rate = roiNum("roiRate");
-  const grossM = hrs * 4.33 * rate;
-  const costM = roiNum("roiTool") + roiNum("roiMaint") * rate;
-  const netM = grossM - costM;
-  return "ROI SNAPSHOT — agent automation pilot\n"
-    + "Hours saved: " + fmtN(hrs, 1) + " per week (loaded cost $" + fmtN(rate, 0) + "/hr)\n"
-    + "Monthly value: " + fmt$(grossM) + "  |  Monthly cost: " + fmt$(costM) + "\n"
-    + "NET: " + fmt$(netM) + "/month  (" + fmt$(netM * 12) + "/year)\n"
-    + "That is " + fmtN(hrs * 52 / 2080, 2) + " of a full-time role returned to higher-value work.\n"
-    + "Source: The Department Automator, Ch. 11 — hours saved x loaded rate - tool cost - maintenance.";
-}
-
-function roiInit() {
-  if (!S.roi) S.roi = {};
-  ROI_FIELDS.forEach((id) => {
-    if (S.roi[id] != null) $(id).value = S.roi[id];
-    $(id).addEventListener("input", () => {
-      S.roi[id] = $(id).value;
-      saveState();
-      roiCalc();
-    });
-  });
-  rateBind($("roiRate"));
-  $("roiCopy").addEventListener("click", () => copyText(roiSummaryText(), "Summary copied — into the pitch deck it goes"));
-  roiCalc();
-}
-/* ============ agent policy builder ============ */
-const POL_FIELDS = ["polCo", "polOwner", "polDate", "polCheck", "polOther"];
-
-function polChecked(groupSel) {
-  return $$(groupSel + " input[type=checkbox]")
-    .filter((c) => c.checked && c.value)
-    .map((c) => c.value);
-}
-
-function polGenerate() {
-  const co = $("polCo").value.trim() || "Our company";
-  const owner = $("polOwner").value.trim() || "[Policy owner]";
-  const date = $("polDate").value || "[date]";
-  const otherChk = $("polOtherChk").checked;
-  const other = $("polOther").value.trim();
-  const tools = polChecked("#polTools").filter((v) => v !== "");
-  if (otherChk && other) tools.push(other);
-  const vendors = polChecked("#polVendor");
-  const check = $("polCheck").value;
-
-  const lines = [];
-  lines.push("AGENT USE POLICY — " + co.toUpperCase());
-  lines.push("Effective: " + date + "   |   Owner: " + owner + "   |   Review: quarterly");
-  lines.push("");
-  lines.push("1. APPROVED TOOLS");
-  if (tools.length) tools.forEach((t) => lines.push("  - " + t));
-  else lines.push("  - [none approved yet — add tools before any agent touches company work]");
-  lines.push("  - Anything not on this list is NOT approved for company work until the policy owner signs off.");
-  lines.push("");
-  lines.push("2. NEVER FEED AN AGENT (all tools, no exceptions)");
-  lines.push("  - Customer personal data (names + contact details, order histories, addresses)");
-  lines.push("  - Payment and banking information of any kind");
-  lines.push("  - Contracts, legal documents, and anything marked confidential");
-  lines.push("  - HR records: salaries, performance notes, health or disciplinary matters");
-  lines.push("  - Passwords, API keys, and credentials");
-  lines.push("  Exception rule: only with the policy owner's written approval, one case at a time.");
-  lines.push("");
-  lines.push("3. HUMAN CHECKPOINTS");
-  lines.push("  - Standard rule: " + check + ".");
-  lines.push("  - Every agent must have: a named owner, a written job description (its instructions),");
-  lines.push("    a kill switch that works in under a minute, and an entry in the agent register.");
-  lines.push("");
-  lines.push("4. VENDOR REQUIREMENTS (before any new AI tool touches company data)");
-  if (vendors.length) vendors.forEach((v) => lines.push("  - " + v));
-  else lines.push("  - [none ticked yet — review Chapter 8 and tick what you will require]");
-  lines.push("");
-  lines.push("5. SHADOW AI RULE");
-  lines.push("  - Team members may explore personal AI accounts for non-work use only.");
-  lines.push("  - Company data in unapproved tools is a policy breach, reported to " + owner + ".");
-  lines.push("");
-  lines.push("Adopted " + date + ". Companion workbook to \"The Department Automator\", Ch. 8.");
-
-  $("policyOut").value = lines.join("\n");
-  toast("Policy generated — review before circulating");
-}
-
-function policyInit() {
-  if (!S.policy) S.policy = {};
-  POL_FIELDS.forEach((id) => {
-    if (S.policy[id] != null && S.policy[id] !== "") $(id).value = S.policy[id];
-    $(id).addEventListener("input", () => { S.policy[id] = $(id).value; saveState(); });
-  });
-  ["#polTools", "#polVendor"].forEach((sel) => {
-    $$(sel + " input[type=checkbox]").forEach((c, i) => {
-      const cid = sel + "#" + i;
-      if (S.policy[cid]) c.checked = true;
-      c.addEventListener("change", () => {
-        if (c.checked) S.policy[cid] = true; else delete S.policy[cid];
-        saveState();
-      });
-    });
-  });
-  $("polOtherChk").addEventListener("change", () => {
-    $("polOther").disabled = !$("polOtherChk").checked;
-    if ($("polOtherChk").checked) $("polOther").focus();
-  });
-  if ($("polOtherChk").checked) $("polOther").disabled = false;
-  $("polGen").addEventListener("click", polGenerate);
-  $("polCopy").addEventListener("click", () => {
-    if (!$("policyOut").value) { toast("Generate the policy first"); return; }
-    copyText($("policyOut").value, "Policy copied");
-  });
-  $("polDownload").addEventListener("click", () => {
-    if (!$("policyOut").value) { toast("Generate the policy first"); return; }
-    downloadTxt("agent-use-policy.txt", $("policyOut").value);
-    toast("Downloaded");
-  });
-  if (!S.policy.polDate) $("polDate").value = new Date().toISOString().slice(0, 10);
-}
-
-/* ============ trust ladder ============ */
-function trustInit() {
-  $$(".rung").forEach((r) => {
-    const toggle = () => {
-      const open = r.classList.toggle("open");
-      r.setAttribute("aria-expanded", open ? "true" : "false");
-    };
-    r.addEventListener("click", toggle);
-    r.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
-    });
-  });
-}
-
-/* ============ 90-day roadmap ============ */
-const ROADMAP = [
-  {id: "d1", title: "Days 1–30", sub: "Audit & pilot", items: [
-    "Run the Busywork Audit on my department (top 10 recurring tasks scored)",
-    "Pick the pilot process from the scorecard's top ranks",
-    "Set up the sandbox: free-tier accounts, test data, no live customer data",
-    "Complete P.I.L.O.T. phases P and I for the pilot",
-    "Build the Monday Agent — first end-to-end run on real history"
-  ]},
-  {id: "d2", title: "Days 31–60", sub: "Test & expand", items: [
-    "Red-team the pilot: 20+ historical cases, failure log reviewed",
-    "Draft the Agent Use Policy and circulate it (Ch. 8)",
-    "Hold the team fear-conversation — \"what this means for your job\" (Ch. 10)",
-    "Start agent #2 from the Recipe Library",
-    "Friday 20-minute reviews running every week"
-  ]},
-  {id: "d3", title: "Days 61–90", sub: "Prove & scale", items: [
-    "Widen pilot autonomy one rung per the Trust Ladder",
-    "Compute the ROI and copy the boss-ready summary (Ch. 11)",
-    "Deliver the 3-slide internal pitch to the owner",
-    "Plan next quarter's portfolio: one pilot, two in testing, one retiring",
-    "Write my 30-minute monthly scan routine to stay current (Ch. 12)"
-  ]}
-];
-
-function renderRoadmap() {
-  const data = (S.roadmap && S.roadmap.items) || {};
-  const checked = (S.roadmap && S.roadmap.checks) || {};
-  let html = "";
-  ROADMAP.forEach((ph) => {
-    html += '<div class="card rm-phase"><h3>' + esc(ph.title) + '<span class="tag">' + esc(ph.sub) + '</span></h3><div class="rm-items">';
-    ph.items.forEach((item, i) => {
-      const key = ph.id + "-" + i;
-      const val = data[key] != null ? data[key] : item;
-      html += '<div class="rm-item"><input type="checkbox" data-rmck="' + esc(key) + '"' + (checked[key] ? " checked" : "") + '>'
-        + '<textarea data-rmtx="' + esc(key) + '" rows="2" aria-label="Milestone for ' + esc(ph.title) + '">' + esc(val) + "</textarea></div>";
-    });
-    html += "</div></div>";
-  });
-  $("roadmapWrap").innerHTML = html;
-}
-
-function roadmapInit() {
-  if (!S.roadmap) S.roadmap = {checks: {}, items: {}};
-  $("roadmapWrap").addEventListener("input", (e) => {
-    const ta = e.target.closest("[data-rmtx]");
-    if (!ta) return;
-    S.roadmap.items[ta.dataset.rmtx] = ta.value;
-    saveState();
-  });
-  $("roadmapWrap").addEventListener("change", (e) => {
-    const cb = e.target.closest("[data-rmck]");
-    if (!cb) return;
-    if (cb.checked) S.roadmap.checks[cb.dataset.rmck] = true; else delete S.roadmap.checks[cb.dataset.rmck];
-    saveState();
-  });
-  $("rmCopy").addEventListener("click", () => {
-    const checked = S.roadmap.checks || {};
-    const data = S.roadmap.items || {};
-    const lines = ["90-DAY DEPARTMENT AUTOMATION ROADMAP — progress summary", ""];
-    let done = 0, total = 0;
-    ROADMAP.forEach((ph) => {
-      lines.push(ph.title + " — " + ph.sub.toUpperCase());
-      ph.items.forEach((item, i) => {
-        const key = ph.id + "-" + i;
-        total++;
-        const isDone = !!checked[key];
-        if (isDone) done++;
-        lines.push("  [" + (isDone ? "x" : " ") + "] " + (data[key] != null ? data[key] : item));
-      });
-      lines.push("");
-    });
-    lines.unshift("Completed: " + done + " of " + total + " milestones", "");
-    copyText(lines.join("\n"), "Progress summary copied");
-  });
-  $("rmReset").addEventListener("click", () => {
-    S.roadmap = {checks: {}, items: {}};
-    saveState();
-    renderRoadmap();
-    toast("Roadmap restored to the book's original milestones");
-  });
-  renderRoadmap();
-}
-
-/* ============ export / reset ============ */
-function dataInit() {
-  $("exportData").addEventListener("click", () => {
-    downloadTxt("department-automator-data.json", JSON.stringify(S, null, 2));
-    toast("Data exported — keep the file somewhere safe");
-  });
-  $("resetData").addEventListener("click", () => {
-    const ok = window.confirm("This deletes everything saved in this companion:\nyour audit tasks, checklist progress, ROI inputs, policy fields and roadmap.\n\nExport a backup first if you might want it back. Continue?");
-    if (!ok) return;
-    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
-    location.reload();
-  });
-}
-
-/* ============ init ============ */
-(function init() {
-  if (!S.settings) S.settings = {rate: 45};
-  navInit();
-  auditInit();
-  pilotInit();
-  recipesInit();
-  roiInit();
-  policyInit();
-  trustInit();
-  roadmapInit();
-  dataInit();
-})();
+const btn=document.getElementById('themeToggle');
+const saved=localStorage.getItem('ram-book-theme');
+if(saved)document.documentElement.dataset.theme=saved;
+btn.addEventListener('click',()=>{
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=next;localStorage.setItem('ram-book-theme',next);
+});
 </script>
 </body>
 </html>
